@@ -37,6 +37,7 @@ public class Maze {
 
 
     }
+
     private void readNodes(String fileName)
             throws IOException {
 
@@ -82,8 +83,9 @@ public class Maze {
             }
         }
     }
-    public Node findNodeID(int id) {
-        for (int i =0; i <nodes.length; i++) {
+
+    public Node findNodeById(int id) {
+        for (int i = 0; i < nodes.length; i++) {
             if (nodes[i].Id == id) {
                 return nodes[i];
             }
@@ -93,7 +95,7 @@ public class Maze {
     }
 
     private void readArcs(String fileName)
-    throws IOException {
+            throws IOException {
         arcs = new Arc[countLines(fileName)];
 
         int index = 0;
@@ -106,7 +108,7 @@ public class Maze {
                 if (line.isEmpty()) {
                     continue;
                 }
-                String[]data = line.split(",");
+                String[] data = line.split(",");
                 int id1 = Integer.parseInt(data[0].trim());
                 int id2 = Integer.parseInt(data[1].trim());
 
@@ -120,13 +122,34 @@ public class Maze {
 
         }
     }
-    public void  printNodes() {
+
+    public void printNodes() {
         for (Node node : nodes) {
-            System.out.println(node.Id + ", "+node.xCoordinate+", "+node.yCoordinate+ ", "+node.status);
+            System.out.println(node.Id + ", " + node.xCoordinate + ", " + node.yCoordinate + ", " + node.status);
         }
 
     }
 
+    public void printArcs() {
+        for (Arc arc : arcs) {
+            System.out.println(arc.arcID1 + ", " + arc.arcID2 + ", " + arc.arc_Value);
+        }
+    }
+
+    public Node[] getNodes() {
+        return nodes;
+    }
+
+    public Arc[] getArcs() {
+        return arcs;
+    }
+
+    public Node getStartNode() {
+        return startNode;
+    }
+
+    public Node getEndNode() {
+        return endNode;
+    }
+
 }
-
-
