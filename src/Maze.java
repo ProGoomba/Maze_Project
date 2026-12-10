@@ -2,6 +2,11 @@ import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.Scanner;
 
+// JS: The code to open and read the files is fine, but I would have put it in a separate
+// "reader" class, maybe called MazeReader.  This would build a Maze object.  An engine to read
+// a maze in some file format is not the Maze itself.  Think of it like the set of plans for a
+// house, and the people who construct the house; they are not the same as the house.  
+
 public class Maze {
 
     private Node[] nodes;
@@ -122,6 +127,11 @@ public class Maze {
 
         }
     }
+
+    // JS: Good idea to hvae these capabilities, but I would have instead made these functions
+    // form String objects with all the data.  That way the main program could print them to System.out
+    // or do whatever it wanted. it is not generally a good idea to put I/O directly into objects. 
+    // Imagine a real estate listing describing a house: that is not the same as the actual house.  
 
     public void printNodes() {
         for (Node node : nodes) {

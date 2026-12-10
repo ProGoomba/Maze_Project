@@ -1,5 +1,7 @@
 
-
+// JS: Same comments as for the Arc class apply here.
+// Definitely good that you got rid of the array of Strings. 
+// But please delete it, don't just comment it out.  
 public class Node {
    public int Id;
    public String status;

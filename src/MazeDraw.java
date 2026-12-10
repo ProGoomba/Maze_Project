@@ -50,6 +50,9 @@ public class MazeDraw extends JPanel {
 
         //Space[] spaces = maze.getSpaceList();
 
+// JS: Good job integrating what you had with this draw code. 
+// You would need to do a bit more to show an actual solution path. 
+        
         // Loop through list of arcs.
         // We presume these are accessible in some way through the maze object. 
         for (Arc arc: maze.getArcs()) {
