@@ -5,10 +5,9 @@ public class Node {
    public String status;
    public int xCoordinate;
    public int yCoordinate;
-
-    public Node (int Id, String status, int xCoordinate, int yCoordinate){
+    //String [] nodeArray = new String [21];
+    public Node (int Id, int xCoordinate, int yCoordinate){
         this.Id = Id;
-        this.status = status;
         this.xCoordinate = xCoordinate;
         this.yCoordinate = yCoordinate;
 

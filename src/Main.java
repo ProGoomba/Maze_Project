@@ -1,54 +1,34 @@
-import javax.sound.sampled.Line;
-import java.nio.file.Paths;
 import java.util.Scanner;
-import java.nio.file.Path;
 import java.io.IOException;
-class Main {
 
-    public static void main(String[] args)
-    {
-        int nodeID;
+public class Main {
 
-        int xCoord;
-        int yCoord;
-        String start = "Start";
-        String end = "End";
-        Node[] nodeRef = new Node[21];
-        int idNumber;
-        String [] lineArray = new String [21];
-        Node startNode = new Node(256, "Start", 10, 40);
-        Node endNode = new Node(1287, "End", 290, 160);
-       try {
+    public static void main(String[] args) {
 
-           Scanner sc = new Scanner(Paths.get("C:\\MazeP\\MazeProject\\sample_maze.nodes.txt"));
+        Scanner sc = new Scanner(System.in);
 
-           while (sc.hasNextLine()) {
+        System.out.print("Insert nodes file: ");
+        String nodeFile = sc.nextLine();
 
-               String line = sc.nextLine();
-               System.out.println(line);
-              lineArray = line.split(",");
+        System.out.print("Insert arcs file: ");
+        String arcFile = sc.nextLine();
+
+        try {
 
 
-               System.out.println(line);
+            Maze maze = new Maze(nodeFile, arcFile);
+
+            System.out.println("\nNodes:");
+            maze.printNodes();
+
+            System.out.println("\nArcs:");
+            maze.printArcs();
 
 
-           }
-       }
-           catch (IOException e) {
-               System.out.println("Error Getting file");
-               throw new RuntimeException(e);
+        } catch (IOException e) {
 
-
-
-                   // nodeRef[0] = startNode;
-                   // nodeRef[1] = endNode;
-
-
-
-
-           }
-
-
+            System.out.println("ERROR file: "+ e.getMessage());
+        }
     }
 
 }
